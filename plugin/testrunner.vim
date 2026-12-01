@@ -22,6 +22,7 @@ function! RunTests() abort
         \ ['_spec\.js$',    'npm test ' . g:testParams . ' %'],
         \ ['test_.*\.py$', 'pytest -s -vv -x ' . g:testParams . ' %'],
         \ ['\.py$',        'pytest -s -vvv -x ' . g:testParams . ' tests/%:h/test_%:t'],
+        \ ['\.rb$',        'bin/rails test ' . g:testParams . ' %:s?^app/?test/?:r_test.rb'],
         \ ]
 
   for [l:pattern, l:cmd] in l:tests
